@@ -6,4 +6,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: process.env.SITE_URL || 'https://orbitaldispatch.github.io',
   integrations: [sitemap()],
+  // Photos inside articles get several sizes too. The column is 700px wide, so 1400px covers sharp screens.
+  image: { layout: 'constrained', responsiveStyles: false, breakpoints: [480, 700, 1000, 1400] },
 });

@@ -1,8 +1,8 @@
 # Pages CMS configuration: https://pagescms.org
 # Editors sign in at https://app.pagescms.org with GitHub and pick this repository.
 media:
-  input: public/images
-  output: /images
+  input: src/assets/images
+  output: ../../assets/images
 
 content:
   - name: articles

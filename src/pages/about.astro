@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
@@ -19,7 +20,7 @@ const team = (await getCollection('authors')).sort((a, b) => a.data.order - b.da
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px">
       {team.map((p) => (
         <a href={`/authors/${p.id}/`} style="display:flex;gap:16px;align-items:center;padding-top:16px;border-top:3px solid var(--ink)">
-          <span class="avatar" style="width:72px;height:72px;border-radius:0;font-size:22px">{p.data.photo ? <img src={p.data.photo} alt="" /> : initials(p.data.name)}</span>
+          <span class="avatar" style="width:72px;height:72px;border-radius:0;font-size:22px">{p.data.photo ? <Image src={p.data.photo} alt="" width={Math.min(144, p.data.photo.width)} format="webp" /> : initials(p.data.name)}</span>
           <span><strong style="display:block;font-size:19px">{p.data.name}</strong><span class="meta" style="font-size:14px">{p.data.role}</span></span>
         </a>
       ))}

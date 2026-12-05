@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Thumb from '../../components/Thumb.astro';
@@ -19,7 +20,7 @@ const first = a.name.split(' ')[0];
 ---
 <Base title={a.name} description={`${a.name}, ${a.role} at ${site.name}.`}>
   <section class="profile-head">
-    <div class="profile-photo">{a.photo ? <img src={a.photo} alt={a.name} /> : initials(a.name)}</div>
+    <div class="profile-photo">{a.photo ? <Image src={a.photo} alt={a.name} width={Math.min(440, a.photo.width)} format="webp" /> : initials(a.name)}</div>
     <div style="flex:1 1 480px;min-width:0">
       <p class="label label-red">{a.role}</p>
       <h1>{a.name}</h1>

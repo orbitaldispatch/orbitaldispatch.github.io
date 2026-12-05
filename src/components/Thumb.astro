@@ -1,5 +1,7 @@
 ---
-interface Props { image?: string; alt?: string; section?: string; variant?: '' | 'wide' | 'hero' | 'square'; eager?: boolean; }
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { image?: ImageMetadata; alt?: string; section?: string; variant?: '' | 'wide' | 'hero' | 'square'; eager?: boolean; sizes?: string; }
 const { image, alt = '', section = 'news', variant = '', eager = false } = Astro.props;
 const tones: Record<string, [string, string]> = {
   news: ['#0a0a0a', '#d10a00'],
@@ -10,7 +12,17 @@ const tones: Record<string, [string, string]> = {
   opinion: ['#d6d6d6', 'rgba(10,10,10,.12)'],
 };
 const [tone, planet] = tones[section] ?? tones.news;
+// How wide the picture shows on screen, so browsers download the smallest version that looks sharp.
+const defaultSizes: Record<string, string> = {
+  hero: '(max-width: 900px) 100vw, 800px',
+  wide: '(max-width: 900px) 100vw, 620px',
+  square: '(max-width: 900px) 50vw, 400px',
+  '': '(max-width: 900px) 192px, 400px',
+};
+const sizes = Astro.props.sizes ?? defaultSizes[variant];
+const widths = [320, 640, 960, 1280, 1920].filter((w) => !image || w <= image.width);
+if (image && !widths.includes(image.width) && image.width < 1920) widths.push(image.width);
 ---
 <div class:list={['thumb', variant, { art: !image }]} style={`--tone:${tone};--planet:${planet}`}>
-  {image && <img src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+  {image && <Image src={image} alt={alt} width={Math.min(1920, image.width)} height={Math.round(Math.min(1920, image.width) * image.height / image.width)} widths={widths} sizes={sizes} format="webp" quality={78} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />}
 </div>

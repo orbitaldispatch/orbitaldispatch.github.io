@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Thumb from '../../components/Thumb.astro';
 import Card from '../../components/Card.astro';
@@ -16,6 +18,8 @@ export async function getStaticPaths() {
 const { article } = Astro.props;
 const { Content } = await render(article);
 const d = article.data;
+// 1200px JPEG for link previews on social media and in search results.
+const shareImage = d.image ? (await getImage({ src: d.image, width: Math.min(1200, d.image.width), format: 'jpg', quality: 80 })).src : undefined;
 const authors = await getAuthorsById();
 const author = authors.get(d.author);
 const all = await getArticles();
@@ -23,13 +27,13 @@ const related = all.filter((a) => a.id !== article.id && a.data.section === d.se
 const mostRead = all.filter((a) => a.id !== article.id).slice(0, 5);
 const sectionHref = d.section === 'launches' ? '/launches/' : `/section/${d.section}/`;
 ---
-<Base title={d.title} description={d.dek} active={d.section} image={d.image} type="article">
+<Base title={d.title} description={d.dek} active={d.section} image={shareImage} type="article">
   <Fragment slot="head">
     <meta property="article:published_time" content={d.date.toISOString()} />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': 'NewsArticle', headline: d.title, description: d.dek,
       datePublished: d.date.toISOString(), author: author ? [{ '@type': 'Person', name: author.data.name }] : undefined,
-      image: d.image ? [new URL(d.image, Astro.site).href] : undefined,
+      image: shareImage ? [new URL(shareImage, Astro.site).href] : undefined,
     })} />
   </Fragment>
   <div class="progress" aria-hidden="true" data-progress></div>
@@ -47,7 +51,7 @@ const sectionHref = d.section === 'launches' ? '/launches/' : `/section/${d.sect
   <div class="byline-bar">
     {author && (
       <a class="byline" href={`/authors/${author.id}/`}>
-        <span class="avatar">{author.data.photo ? <img src={author.data.photo} alt="" /> : initials(author.data.name)}</span>
+        <span class="avatar">{author.data.photo ? <Image src={author.data.photo} alt="" width={Math.min(144, author.data.photo.width)} format="webp" /> : initials(author.data.name)}</span>
         <span><strong style="display:block">By {author.data.name}</strong><span class="meta">{author.data.role} · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time> · {readingTime(article.body)}</span></span>
       </a>
     )}
@@ -58,7 +62,7 @@ const sectionHref = d.section === 'launches' ? '/launches/' : `/section/${d.sect
   </div>
 
   <figure class="article-figure">
-    <Thumb image={d.image} alt={d.imageAlt} section={d.section} eager />
+    <Thumb image={d.image} alt={d.imageAlt} section={d.section} eager sizes="(max-width: 1240px) 100vw, 1240px" />
     {d.imageCaption && <figcaption>{d.imageCaption}</figcaption>}
   </figure>
 
@@ -72,7 +76,7 @@ const sectionHref = d.section === 'launches' ? '/launches/' : `/section/${d.sect
       )}
       {author && (
         <a class="author-box" href={`/authors/${author.id}/`}>
-          <span class="avatar">{author.data.photo ? <img src={author.data.photo} alt="" /> : initials(author.data.name)}</span>
+          <span class="avatar">{author.data.photo ? <Image src={author.data.photo} alt="" width={Math.min(144, author.data.photo.width)} format="webp" /> : initials(author.data.name)}</span>
           <span><strong style="display:block;font-size:18px">{author.data.name}</strong><span style="display:block;color:#333">{author.data.role}</span><span class="red" style="display:block;margin-top:6px;font-weight:700">More from {author.data.name.split(' ')[0]} →</span></span>
         </a>
       )}

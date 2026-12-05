@@ -26,7 +26,7 @@ npm run preview    # preview the built site, including search
 | Site settings (name, newsletter, emails) | `src/data/site.json` |
 | Sections | `src/lib/sections.ts` |
 | Design (colours, type, layout) | `src/styles/global.css` |
-| Images | `public/images/` |
+| Images (resized automatically when the site builds) | `src/assets/images/` |
 
 Articles with `draft: true` show in `npm run dev` but are left out of the built site.
 
