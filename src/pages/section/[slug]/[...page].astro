@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import Thumb from '../../../components/Thumb.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import { getArticles, getAuthorsById, readingTime, type Article } from '../../../lib/content';
+import { SECTIONS } from '../../../lib/sections';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const articles = await getArticles();
+  return SECTIONS.flatMap((section) => {
+    const items = articles.filter((a) => a.data.section === section.slug);
+    return paginate(items, { params: { slug: section.slug }, props: { section }, pageSize: 15 });
+  });
+}) satisfies GetStaticPaths;
+
+const { page, section } = Astro.props as { page: Page<Article>; section: (typeof SECTIONS)[number] };
+const authors = await getAuthorsById();
+const name = (a: Article) => authors.get(a.data.author)?.data.name;
+const fmt = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const isFirst = page.currentPage === 1;
+const top = isFirst ? page.data.slice(0, 3) : [];
+const list = isFirst ? page.data.slice(3) : page.data;
+const [lead, ...side] = top;
+---
+<Base title={section.name} description={section.blurb} active={section.slug}>
+  <section class="page-head">
+    <div>
+      <h1>{section.name}<span class="dot">.</span></h1>
+      <p>{section.blurb}</p>
+    </div>
+    <a class="btn" href="/rss.xml">Follow via RSS</a>
+  </section>
+
+  {page.total === 0 && <p style="padding:40px 0" class="muted">No stories in this section yet.</p>}
+
+  {lead && (
+    <section class="split">
+      <a class="main" href={`/articles/${lead.id}/`} style="display:flex;flex-direction:column;gap:12px">
+        <Thumb image={lead.data.image} alt={lead.data.imageAlt} section={lead.data.section} variant="wide" eager />
+        <span class="label"><span class="red">{lead.data.type}</span></span>
+        <span class="hed" style="font-size:clamp(30px,3.6vw,44px);line-height:1.05">{lead.data.title}</span>
+        <span class="meta">{name(lead)} · {readingTime(lead.body)}</span>
+      </a>
+      <div class="side">
+        {side.map((a) => (
+          <a href={`/articles/${a.id}/`} style="display:flex;flex-direction:column;gap:8px;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)">
+            <Thumb image={a.data.image} alt={a.data.imageAlt} section={a.data.section} variant="wide" />
+            <span class="label label-red">{a.data.type}</span>
+            <span class="hed" style="font-size:22px">{a.data.title}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {list.length > 0 && (
+    <section style="padding-top:28px" aria-labelledby="all">
+      <h2 class="section-title" id="all">Latest in {section.name}</h2>
+      {list.map((a) => (
+        <a class="list-item" href={`/articles/${a.id}/`}>
+          <span class="when">{fmt.format(a.data.date)}</span>
+          <span style="flex:1"><span class="hed">{a.data.title}</span><span class="meta">{name(a)} · {readingTime(a.body)}</span></span>
+        </a>
+      ))}
+    </section>
+  )}
+
+  {page.lastPage > 1 && (
+    <nav class="pagination" aria-label="Pagination">
+      {page.url.prev && <a href={page.url.prev}>← Newer</a>}
+      {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) =>
+        n === page.currentPage
+          ? <span aria-current="page">{n}</span>
+          : <a href={`/section/${section.slug}/${n === 1 ? '' : n + '/'}`}>{n}</a>
+      )}
+      {page.url.next && <a href={page.url.next}>Older →</a>}
+    </nav>
+  )}
+
+  <Newsletter />
+</Base>

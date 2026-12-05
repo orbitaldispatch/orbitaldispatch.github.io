@@ -1,0 +1,148 @@
+---
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/newsreader';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import { NAV } from '../lib/sections';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+const { title, description = site.description, active, image, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const today = new Intl.DateTimeFormat('en-CA', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date());
+const [first, ...rest] = site.name.split(' ');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title ?? site.name} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="masthead-row">
+        <button class="btn btn-icon menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+          <Icon name="menu" size={20} />
+        </button>
+        <a class="logo" href="/">{first}<span class="dot">.</span>{rest.join(' ')}</a>
+        <div class="masthead-side">
+          <span class="date meta" style="color:var(--ink);font-weight:500" data-today>{today}</span>
+          <div class="masthead-actions">
+            <a class="btn btn-icon" href="/search/" aria-label="Search"><Icon name="search" /></a>
+            <a class="btn btn-red subscribe" href="/subscribe/">Subscribe</a>
+          </div>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Sections">
+        {NAV.map((n) => (
+          <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.name}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="mobile-menu-top">
+      <button class="btn btn-ghost btn-icon" type="button" aria-label="Close menu" data-menu-close><Icon name="close" size={24} /></button>
+      <span class="logo">{first}<span class="dot">.</span>{rest.join(' ')}</span>
+      <span style="width:44px"></span>
+    </div>
+    <form class="search-field" action="/search/" role="search">
+      <Icon name="search" size={20} />
+      <label class="sr-only" for="mm-q">Search</label>
+      <input id="mm-q" type="search" name="q" placeholder="Search stories, people, missions" />
+    </form>
+    <nav aria-label="Sections (menu)">
+      {NAV.map((n) => (
+        <a href={n.href} class:list={{ red: active === n.key }}>{n.name}<Icon name="chevron" /></a>
+      ))}
+    </nav>
+    <div class="more">
+      <a href="/launches/">Launch calendar</a><a href="/about/">About us</a>
+      <a href="/about/#tip">Send a tip</a><a href="/rss.xml">RSS feed</a>
+    </div>
+    <div class="actions">
+      <a class="btn btn-red" href="/subscribe/">Subscribe</a>
+    </div>
+  </div>
+
+  <main id="main" class="wrap">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div class="brand">
+          <a class="logo" href="/">{first}<span class="dot">.</span>{rest.join(' ')}</a>
+          <p>{site.tagline}</p>
+          <a class="btn btn-red" href="/subscribe/">Subscribe</a>
+        </div>
+        <nav aria-label="Footer sections">
+          <span class="label">Sections</span>
+          {NAV.map((n) => <a href={n.href}>{n.name}</a>)}
+        </nav>
+        <nav aria-label="Company">
+          <span class="label">Company</span>
+          <a href="/about/">About &amp; masthead</a>
+          <a href="/about/#tip">Send a tip</a>
+          <a href="/about/#standards">Ethics &amp; corrections</a>
+          <a href={`mailto:${site.contactEmail}`}>Contact</a>
+        </nav>
+        <nav aria-label="Follow">
+          <span class="label">Follow</span>
+          <a href="/subscribe/">Newsletter</a>
+          <a href="/rss.xml">RSS</a>
+          {site.podcastUrl && <a href={site.podcastUrl}>Podcast</a>}
+          {site.socialUrl && <a href={site.socialUrl}>Social</a>}
+        </nav>
+      </div>
+      <div class="legal">
+        <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+        <div><a href="/about/#standards">Standards</a><a href="/sitemap-index.xml">Sitemap</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menu = document.getElementById('mobile-menu')!;
+    const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+    const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]')!;
+    function setOpen(open: boolean) {
+      menu.hidden = !open;
+      menu.classList.toggle('open', open);
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+      (open ? closeBtn : openBtn).focus();
+    }
+    openBtn.addEventListener('click', () => setOpen(true));
+    closeBtn.addEventListener('click', () => setOpen(false));
+    const t = document.querySelector('[data-today]');
+    if (t) t.textContent = new Intl.DateTimeFormat('en-CA', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date());
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+---
+interface Props { image?: string; alt?: string; section?: string; variant?: '' | 'wide' | 'hero' | 'square'; eager?: boolean; }
+const { image, alt = '', section = 'news', variant = '', eager = false } = Astro.props;
+const tones: Record<string, [string, string]> = {
+  news: ['#0a0a0a', '#d10a00'],
+  launches: ['#1c1c1c', '#d10a00'],
+  industry: ['#e6e1d8', 'rgba(10,10,10,.12)'],
+  science: ['#2c3444', 'rgba(255,255,255,.18)'],
+  canada: ['#c9714e', 'rgba(255,255,255,.22)'],
+  opinion: ['#d6d6d6', 'rgba(10,10,10,.12)'],
+};
+const [tone, planet] = tones[section] ?? tones.news;
+---
+<div class:list={['thumb', variant, { art: !image }]} style={`--tone:${tone};--planet:${planet}`}>
+  {image && <img src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+</div>

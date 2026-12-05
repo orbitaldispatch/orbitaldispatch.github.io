@@ -1,0 +1,175 @@
+# Pages CMS configuration: https://pagescms.org
+# Editors sign in at https://app.pagescms.org with GitHub and pick this repository.
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: '{primary}.md'
+    view:
+      fields: [title, section, author, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Headline
+        type: string
+        required: true
+      - name: dek
+        label: Summary (one sentence under the headline)
+        type: text
+        required: true
+      - name: section
+        label: Section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: news, label: News }
+            - { value: launches, label: Launches }
+            - { value: industry, label: Industry }
+            - { value: science, label: Science }
+            - { value: canada, label: Canada }
+            - { value: opinion, label: Opinion }
+      - name: type
+        label: Story type
+        type: select
+        default: News
+        options:
+          values: [News, Feature, Analysis, Explainer, Opinion]
+      - name: author
+        label: Author
+        type: reference
+        required: true
+        options:
+          collection: authors
+          search: name
+          label: '{fields.name}'
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: image
+        label: Main image
+        type: image
+      - name: imageAlt
+        label: Image description (for screen readers)
+        type: string
+      - name: imageCaption
+        label: Image caption and credit
+        type: string
+      - name: featured
+        label: Lead story on the homepage
+        type: boolean
+        default: false
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: draft
+        label: Draft (hidden from the site)
+        type: boolean
+        default: true
+      - name: body
+        label: Story
+        type: rich-text
+
+  - name: authors
+    label: Journalists
+    type: collection
+    path: src/content/authors
+    filename: '{primary}.md'
+    view:
+      fields: [name, role]
+      primary: name
+    fields:
+      - name: name
+        label: Full name
+        type: string
+        required: true
+      - name: role
+        label: Role (e.g. Senior reporter, Industry)
+        type: string
+        required: true
+      - name: photo
+        label: Photo
+        type: image
+      - name: beats
+        label: Beats
+        type: string
+        list: true
+      - name: email
+        label: Public email
+        type: string
+      - name: social
+        label: Social profile URL
+        type: string
+      - name: order
+        label: Order on the masthead (lower comes first)
+        type: number
+        default: 100
+      - name: body
+        label: Bio
+        type: rich-text
+
+  - name: launches
+    label: Launch calendar
+    type: file
+    path: src/data/launches.json
+    list: true
+    fields:
+      - name: date
+        label: Launch date and time (UTC)
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ss'Z'"
+      - name: timeTbc
+        label: Time not confirmed yet
+        type: boolean
+      - name: mission
+        type: string
+      - name: vehicle
+        label: Rocket / vehicle
+        type: string
+      - name: site
+        label: Launch site
+        type: string
+      - name: status
+        type: select
+        options:
+          values: [Go, NET, Delayed, Scrubbed, Success, Failure]
+      - name: crewed
+        type: boolean
+      - name: canadian
+        label: Canadian payload
+        type: boolean
+      - name: link
+        label: Link to our coverage (optional)
+        type: string
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: name, label: Site name, type: string }
+      - { name: tagline, type: string }
+      - { name: description, label: About the site (one sentence), type: text }
+      - { name: newsletterName, label: Newsletter name, type: string }
+      - { name: newsletterFormAction, label: Newsletter signup form URL (from MailerLite/Buttondown), type: string }
+      - { name: supportUrl, label: Support / donation link (Stripe or Ko-fi), type: string }
+      - { name: tipFormAction, label: Tip form URL (e.g. Formspree), type: string }
+      - { name: contactEmail, label: Contact email, type: string }
+      - { name: tipsEmail, label: Tips email, type: string }
+      - { name: socialUrl, label: Social profile URL, type: string }
+      - { name: podcastUrl, label: Podcast URL, type: string }

@@ -1,0 +1,23 @@
+{
+  "name": "orbital-dispatch",
+  "version": "1.0.0",
+  "description": "Orbital Dispatch: independent space journalism",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
+  },
+  "private": true
+}

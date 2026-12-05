@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SECTIONS } from '../lib/sections';
+---
+<Base title="Search" description="Search every story.">
+  <form class="search-form" role="search" action="/search/" data-search-form>
+    <label class="label" for="q" style="display:block;margin-bottom:10px">Search the site</label>
+    <div class="search-big">
+      <input id="q" name="q" type="search" placeholder="Try “lunar lander”" autocomplete="off" />
+      <button type="submit" aria-label="Search"><Icon name="search" size={40} /></button>
+    </div>
+    <p class="meta" style="margin-top:14px;font-size:15px" aria-live="polite" data-status></p>
+  </form>
+
+  <div class="two-col" style="padding-top:12px">
+    <aside class="aside" style="flex:1 1 240px;order:-1" aria-label="Filters">
+      <fieldset class="aside-block" style="border-left:0;border-right:0;border-bottom:0;margin:0;padding-left:0;padding-right:0">
+        <legend class="label label-red" style="float:left;width:100%;margin-bottom:8px">Section</legend>
+        <div style="clear:both">
+          {SECTIONS.map((s) => (
+            <label class="check"><input type="checkbox" name="section" value={s.name} data-section />{s.name}</label>
+          ))}
+        </div>
+      </fieldset>
+    </aside>
+    <section class="primary" aria-label="Results">
+      <div data-results></div>
+      <div style="display:flex;justify-content:center;padding-top:24px">
+        <button class="btn" type="button" data-more hidden>Show more results</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    type Result = { url: string; excerpt: string; meta: Record<string, string> };
+    const form = document.querySelector<HTMLFormElement>('[data-search-form]')!;
+    const input = document.querySelector<HTMLInputElement>('#q')!;
+    const status = document.querySelector<HTMLElement>('[data-status]')!;
+    const out = document.querySelector<HTMLElement>('[data-results]')!;
+    const more = document.querySelector<HTMLButtonElement>('[data-more]')!;
+    const sectionBoxes = [...document.querySelectorAll<HTMLInputElement>('[data-section]')];
+    let pagefind: any;
+    let pending: { data: () => Promise<Result> }[] = [];
+
+    async function load() {
+      if (pagefind) return pagefind;
+      try {
+        const path = '/pagefind/pagefind.js';
+        pagefind = await import(/* @vite-ignore */ path);
+        await pagefind.init();
+      } catch {
+        status.textContent = 'Search is available on the built site (npm run build, then npm run preview).';
+      }
+      return pagefind;
+    }
+
+    const esc = (s = '') => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+    function render(r: Result) {
+      const a = document.createElement('a');
+      a.className = 'row-item';
+      a.href = r.url;
+      a.innerHTML = `<span class="text">
+        <span class="label"><span class="red">${esc(r.meta.section)}</span> · ${esc(r.meta.date)}</span>
+        <span class="hed">${esc(r.meta.title)}</span>
+        <span class="dek">${r.excerpt}</span>
+        <span class="meta">${esc(r.meta.author)}</span></span>`;
+      out.append(a);
+    }
+
+    async function showMore() {
+      const batch = pending.splice(0, 10);
+      (await Promise.all(batch.map((r) => r.data()))).forEach(render);
+      more.hidden = pending.length === 0;
+    }
+
+    async function run() {
+      const q = input.value.trim();
+      const url = new URL(location.href);
+      q ? url.searchParams.set('q', q) : url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+      out.innerHTML = '';
+      more.hidden = true;
+      if (!q) { status.textContent = ''; return; }
+      const pf = await load();
+      if (!pf) return;
+      const sections = sectionBoxes.filter((b) => b.checked).map((b) => b.value);
+      const search = await pf.search(q, sections.length ? { filters: { section: { any: sections } } } : {});
+      pending = search.results;
+      const n = pending.length;
+      status.innerHTML = n ? `<strong style="color:var(--ink)">${n} result${n === 1 ? '' : 's'}</strong> for “${esc(q)}”` : `No results for “${esc(q)}”. Try a different word.`;
+      await showMore();
+    }
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+    sectionBoxes.forEach((b) => b.addEventListener('change', run));
+    more.addEventListener('click', showMore);
+    let t: number | undefined;
+    input.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(run, 250); });
+    const initial = new URL(location.href).searchParams.get('q');
+    if (initial) { input.value = initial; run(); } else input.focus();
+  </script>
+</Base>

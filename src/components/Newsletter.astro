@@ -1,0 +1,27 @@
+---
+import site from '../data/site.json';
+interface Props { variant?: 'band' | 'box'; }
+const { variant = 'band' } = Astro.props;
+const action = site.newsletterFormAction;
+---
+{variant === 'band' ? (
+  <section class="newsletter" aria-labelledby="nl-title">
+    <h2 id="nl-title">{site.newsletterName}: <span class="red">one email, everything that mattered.</span></h2>
+    <form method="post" action={action || '/subscribe/'}>
+      <label class="sr-only" for="nl-email">Email address</label>
+      <input id="nl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+      <button type="submit" class="btn btn-dark">Sign up</button>
+      <p class="form-note">Free, every Friday. Unsubscribe any time.</p>
+    </form>
+  </section>
+) : (
+  <div class="dark-box">
+    <h2 class="hed" style="font-size:24px;margin-bottom:8px">Get {site.newsletterName}</h2>
+    <p style="margin-bottom:14px;font-size:14px;color:#ccc">One email a week. Free.</p>
+    <form method="post" action={action || '/subscribe/'}>
+      <label class="sr-only" for="nlb-email">Email address</label>
+      <input id="nlb-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+      <button type="submit" class="btn btn-red">Sign up</button>
+    </form>
+  </div>
+)}

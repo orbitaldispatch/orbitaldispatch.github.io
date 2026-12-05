@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+const action = site.newsletterFormAction;
+---
+<Base title="Subscribe" description={`Get ${site.newsletterName} and support independent space journalism.`}>
+  <section style="padding:48px 0 36px;text-align:center">
+    <p class="label label-red" style="margin-bottom:12px">Support independent space journalism</p>
+    <h1 class="hed" style="margin:0 auto;max-width:900px;font-size:clamp(38px,5.5vw,64px);line-height:1.02;letter-spacing:-0.025em">Reporting that keeps up with the space age.</h1>
+  </section>
+
+  <section class="plans" aria-label="Ways to support">
+    <div class="plan">
+      <h2>Newsletter</h2>
+      <p class="serif" style="font-size:18px">{site.newsletterName}: the week's essential stories and the launches ahead.</p>
+      <p><span style="font-weight:800;font-size:48px;letter-spacing:-0.04em">Free</span></p>
+      <ul>
+        <li><span class="red"><Icon name="check" /></span>One email every Friday</li>
+        <li><span class="red"><Icon name="check" /></span>Launch calendar highlights</li>
+        <li><span class="red"><Icon name="check" /></span>Unsubscribe any time</li>
+      </ul>
+      <form method="post" action={action || '#'} style="margin-top:auto;display:grid;gap:8px" id="signup">
+        <label class="sr-only" for="sub-email">Email address</label>
+        <input id="sub-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email" style="min-height:52px;border:2px solid var(--ink);padding:0 14px;font:inherit" />
+        <button class="btn btn-dark" type="submit" style="min-height:52px">Sign up free</button>
+        {!action && <p class="meta">[Setup needed: connect a newsletter service in site settings.]</p>}
+      </form>
+    </div>
+    <div class="plan dark">
+      <h2>Supporter</h2>
+      <p class="serif" style="font-size:18px">Readers like you keep our reporting free for everyone.</p>
+      <p><span style="font-weight:800;font-size:48px;letter-spacing:-0.04em">Any amount</span></p>
+      <ul>
+        <li><span style="color:var(--red-on-dark)"><Icon name="check" /></span>Fund independent reporting</li>
+        <li><span style="color:var(--red-on-dark)"><Icon name="check" /></span>One-off or monthly</li>
+        <li><span style="color:var(--red-on-dark)"><Icon name="check" /></span>Our thanks in the newsletter</li>
+      </ul>
+      <a class="btn btn-red" href={site.supportUrl || '#'} style="min-height:52px">Become a supporter</a>
+      {!site.supportUrl && <p style="font-size:13px;color:#aaa">[Setup needed: add a Stripe or Ko-fi link in site settings.]</p>}
+    </div>
+  </section>
+
+  <section class="two-col" style="padding-top:48px" aria-labelledby="faq">
+    <h2 id="faq" class="display" style="flex:1 1 280px;font-size:44px">Questions<span class="dot">.</span></h2>
+    <div class="faq primary" style="flex:2 1 560px">
+      <details open><summary>Is the site free to read?</summary><p>Yes. Every story on {site.name} is free. Supporters help keep it that way.</p></details>
+      <details><summary>How often is the newsletter sent?</summary><p>Once a week, on Friday. No spam, and you can unsubscribe with one click.</p></details>
+      <details><summary>How is my support used?</summary><p>[Explain how reader support funds reporting.]</p></details>
+      <details><summary>Can I cancel a monthly contribution?</summary><p>[Explain how to cancel through your payment provider.]</p></details>
+    </div>
+  </section>
+</Base>

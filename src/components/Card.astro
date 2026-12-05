@@ -1,0 +1,16 @@
+---
+import Thumb from './Thumb.astro';
+import type { Article } from '../lib/content';
+import { sectionName } from '../lib/sections';
+interface Props { article: Article; authorName?: string; num?: string; readTime?: string; }
+const { article, authorName, num, readTime } = Astro.props;
+const { title, section, image, imageAlt } = article.data;
+---
+<a class="card" href={`/articles/${article.id}/`}>
+  <Thumb image={image} alt={imageAlt} section={section} />
+  <span class="text">
+    <span class="label">{num && <span class="red">{num} </span>}{sectionName(section)}</span>
+    <span class="hed">{title}</span>
+    <span class="meta">{[authorName, readTime].filter(Boolean).join(' · ')}</span>
+  </span>
+</a>

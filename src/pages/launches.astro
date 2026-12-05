@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import launches from '../data/launches.json';
+
+type Launch = (typeof launches)[number] & { timeTbc?: boolean };
+const sorted = [...(launches as Launch[])].sort((a, b) => +new Date(a.date) - +new Date(b.date));
+
+const monthFmt = new Intl.DateTimeFormat('en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dayFmt = new Intl.DateTimeFormat('en-CA', { month: 'short', day: '2-digit', timeZone: 'UTC' });
+const groups = new Map<string, Launch[]>();
+for (const l of sorted) {
+  const key = monthFmt.format(new Date(l.date));
+  groups.set(key, [...(groups.get(key) ?? []), l]);
+}
+const statusClass = (s: string) => `status status-${s.toLowerCase()}`;
+---
+<Base title="Launch calendar" description="Every upcoming orbital launch, updated as dates move." active="launches">
+  <section class="launch-hero">
+    <div style="flex:1 1 420px">
+      <h1>Launch<br />calendar<span class="dot">.</span></h1>
+      <p class="serif" style="margin-top:16px;max-width:480px;font-size:20px;color:#333">Every upcoming orbital launch, updated as dates move. Times are shown in your local time zone.</p>
+    </div>
+    <div class="next-box" data-next hidden>
+      <p class="label">Next launch</p>
+      <p class="hed" style="font-size:28px;margin:6px 0 4px" data-next-name></p>
+      <p style="font-size:14px;color:#ccc" data-next-meta></p>
+      <div class="countdown" aria-live="off">
+        <span><b data-cd="d">00</b><span>DAYS</span></span>
+        <span><b data-cd="h">00</b><span>HRS</span></span>
+        <span><b data-cd="m">00</b><span>MIN</span></span>
+      </div>
+    </div>
+  </section>
+
+  <fieldset class="filters" style="border:0;margin:0;border-bottom:1px solid var(--ink)">
+    <legend class="sr-only">Filter launches</legend>
+    <label><input type="checkbox" data-filter="crewed" checked />Crewed</label>
+    <label><input type="checkbox" data-filter="uncrewed" checked />Uncrewed</label>
+    <label><input type="checkbox" data-filter="canadian" />Canadian payloads only</label>
+    <label><input type="checkbox" data-filter="past" />Show past launches</label>
+  </fieldset>
+
+  {[...groups].map(([month, items]) => (
+    <div class="table-box" data-month>
+      <table class="launch-table">
+        <caption>{month}</caption>
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Mission</th><th scope="col">Vehicle</th><th scope="col">Site</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Link</span></th></tr>
+        </thead>
+        <tbody>
+          {items.map((l) => (
+            <tr data-row data-date={l.date} data-crewed={String(l.crewed)} data-canadian={String(l.canadian)} data-mission={l.mission} data-vehicle={l.vehicle} data-site={l.site} data-tbc={String(!!l.timeTbc)}>
+              <td style="white-space:nowrap"><span class="d">{dayFmt.format(new Date(l.date)).toUpperCase()}</span><span class="meta" data-local-time>{l.timeTbc ? 'Time TBC' : ''}</span></td>
+              <td class="m">{l.mission}</td>
+              <td>{l.vehicle}</td>
+              <td>{l.site}</td>
+              <td><span class={statusClass(l.status)}>{l.status}</span></td>
+              <td style="text-align:right">{l.link && <a href={l.link} style="font-weight:700;font-size:14px">Details →</a>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ))}
+
+  <p class="meta" style="margin-top:20px">Dates marked NET mean “no earlier than”. Launch dates change often; check back before you watch.</p>
+
+  <script>
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>('[data-row]')];
+    const now = Date.now();
+    const timeFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    rows.forEach((r) => {
+      if (r.dataset.tbc !== 'true') r.querySelector('[data-local-time]')!.textContent = timeFmt.format(new Date(r.dataset.date!));
+    });
+
+    const boxes = Object.fromEntries([...document.querySelectorAll<HTMLInputElement>('[data-filter]')].map((i) => [i.dataset.filter!, i]));
+    function apply() {
+      rows.forEach((r) => {
+        const crewed = r.dataset.crewed === 'true';
+        const past = +new Date(r.dataset.date!) < now - 6 * 3600000;
+        let show = crewed ? boxes.crewed.checked : boxes.uncrewed.checked;
+        if (boxes.canadian.checked && r.dataset.canadian !== 'true') show = false;
+        if (past && !boxes.past.checked) show = false;
+        r.hidden = !show;
+      });
+      document.querySelectorAll<HTMLElement>('[data-month]').forEach((m) => {
+        m.hidden = ![...m.querySelectorAll<HTMLElement>('[data-row]')].some((r) => !r.hidden);
+      });
+    }
+    Object.values(boxes).forEach((b) => b.addEventListener('change', apply));
+    apply();
+
+    const next = rows.find((r) => +new Date(r.dataset.date!) > now);
+    const box = document.querySelector<HTMLElement>('[data-next]');
+    if (next && box) {
+      box.hidden = false;
+      const when = new Date(next.dataset.date!);
+      box.querySelector('[data-next-name]')!.textContent = next.dataset.mission!;
+      const dateText = new Intl.DateTimeFormat(undefined, next.dataset.tbc === 'true'
+        ? { month: 'short', day: 'numeric' }
+        : { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(when);
+      box.querySelector('[data-next-meta]')!.textContent = `${next.dataset.vehicle} · ${next.dataset.site} · ${dateText}${next.dataset.tbc === 'true' ? ' (time TBC)' : ''}`;
+      const tick = () => {
+        const s = Math.max(0, (+when - Date.now()) / 1000);
+        const set = (k: string, v: number) => { box.querySelector(`[data-cd="${k}"]`)!.textContent = String(Math.floor(v)).padStart(2, '0'); };
+        set('d', s / 86400); set('h', (s % 86400) / 3600); set('m', (s % 3600) / 60);
+      };
+      tick(); setInterval(tick, 30000);
+    }
+  </script>
+</Base>

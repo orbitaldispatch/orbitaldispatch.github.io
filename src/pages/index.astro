@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Thumb from '../components/Thumb.astro';
+import Card from '../components/Card.astro';
+import Newsletter from '../components/Newsletter.astro';
+import launches from '../data/launches.json';
+import { getArticles, getAuthorsById, readingTime } from '../lib/content';
+import { sectionName } from '../lib/sections';
+
+const articles = await getArticles();
+const authors = await getAuthorsById();
+const authorName = (a: (typeof articles)[number]) => authors.get(a.data.author)?.data.name;
+
+const lead = articles.find((a) => a.data.featured) ?? articles[0];
+const rest = articles.filter((a) => a !== lead && a.data.section !== 'opinion');
+const brief = rest.slice(0, 4);
+const cards = rest.slice(4, 8);
+const opinion = articles.filter((a) => a.data.section === 'opinion').slice(0, 3);
+
+const fmtDay = new Intl.DateTimeFormat('en-CA', { month: 'short', day: '2-digit', timeZone: 'UTC' });
+const upcoming = launches
+  .filter((l) => new Date(l.date).getTime() > Date.now() - 86400000)
+  .slice(0, 6)
+  .map((l) => ({ ...l, label: fmtDay.format(new Date(l.date)).toUpperCase() }));
+---
+<Base active="news">
+  {lead && (
+    <section class="front">
+      <div class="col-brief">
+        <h2 class="label label-red">Briefing</h2>
+        {brief.map((a) => (
+          <a class="brief-item" href={`/articles/${a.id}/`}>
+            <span class="hed">{a.data.title}</span>
+            <span class="meta">{sectionName(a.data.section)} · {readingTime(a.body)}</span>
+          </a>
+        ))}
+      </div>
+
+      <article class="col-lead lead">
+        <a href={`/articles/${lead.id}/`} aria-hidden="true" tabindex="-1">
+          <Thumb image={lead.data.image} alt={lead.data.imageAlt} section={lead.data.section} variant="hero" eager />
+        </a>
+        <p class="label"><span class="red">{lead.data.type}</span> · {sectionName(lead.data.section)}</p>
+        <h1 class="hed"><a href={`/articles/${lead.id}/`}>{lead.data.title}</a></h1>
+        <p class="dek">{lead.data.dek}</p>
+        <p class="meta">By <a href={`/authors/${lead.data.author}/`} style="font-weight:700;color:var(--ink)">{authorName(lead)}</a> · {readingTime(lead.body)}</p>
+      </article>
+
+      <aside class="col-launch" aria-labelledby="launch-title">
+        <h2 class="label label-red" id="launch-title">Launches</h2>
+        {upcoming.map((l, i) => (
+          <div class="launch-item" data-launch={l.date} hidden={i >= 4}>
+            <span class="d">{l.label}</span>
+            <span class="n">{l.mission}</span>
+          </div>
+        ))}
+        <a href="/launches/" style="display:inline-block;margin-top:14px;font-weight:700;font-size:14px">Full calendar →</a>
+      </aside>
+    </section>
+  )}
+
+  {cards.length > 0 && (
+    <section class="card-row" aria-label="Latest stories">
+      {cards.map((a, i) => (
+        <Card article={a} num={String(i + 2).padStart(2, '0')} authorName={authorName(a)} readTime={readingTime(a.body)} />
+      ))}
+    </section>
+  )}
+
+  {opinion.length > 0 && (
+    <section class="split" aria-labelledby="op-title" style="border-bottom:0">
+      <div class="main" style="flex-basis:100%;border-right:0;padding-right:0">
+        <h2 class="section-title" id="op-title"><a href="/section/opinion/">Opinion</a></h2>
+        <div class="op-grid">
+          {opinion.map((a) => (
+            <a class="op-item" href={`/articles/${a.id}/`}>
+              <span class="q">{a.data.title}</span>
+              <span style="font-size:13px;font-weight:700">{authorName(a)}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Newsletter />
+
+  <script>
+    // Hide launches that have already happened since the site was last built.
+    const items = [...document.querySelectorAll<HTMLElement>('[data-launch]')];
+    items.filter((el) => new Date(el.dataset.launch!).getTime() < Date.now() - 6 * 3600000).forEach((el) => el.remove());
+    document.querySelectorAll<HTMLElement>('[data-launch]').forEach((el, i) => { el.hidden = i >= 4; });
+  </script>
+</Base>

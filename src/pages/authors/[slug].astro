@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Thumb from '../../components/Thumb.astro';
+import Icon from '../../components/Icon.astro';
+import site from '../../data/site.json';
+import { getArticles, initials, formatDate } from '../../lib/content';
+import { sectionName } from '../../lib/sections';
+
+export async function getStaticPaths() {
+  const authors = await getCollection('authors');
+  return authors.map((author) => ({ params: { slug: author.id }, props: { author } }));
+}
+const { author } = Astro.props;
+const { Content } = await render(author);
+const a = author.data;
+const stories = (await getArticles()).filter((s) => s.data.author === author.id);
+const first = a.name.split(' ')[0];
+---
+<Base title={a.name} description={`${a.name}, ${a.role} at ${site.name}.`}>
+  <section class="profile-head">
+    <div class="profile-photo">{a.photo ? <img src={a.photo} alt={a.name} /> : initials(a.name)}</div>
+    <div style="flex:1 1 480px;min-width:0">
+      <p class="label label-red">{a.role}</p>
+      <h1>{a.name}</h1>
+      <div class="bio"><Content /></div>
+    </div>
+    <div style="flex:0 1 260px;display:flex;flex-direction:column;gap:10px">
+      <a class="btn btn-red" href="/rss.xml"><Icon name="plus" size={16} />Follow via RSS</a>
+      <a class="btn" href="/about/#tip">Send a tip securely</a>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section class="primary" aria-labelledby="latest">
+      <h2 class="section-title" id="latest">Latest from {first}</h2>
+      {stories.length === 0 && <p class="muted">No stories yet.</p>}
+      {stories.map((s) => (
+        <a class="row-item" href={`/articles/${s.id}/`}>
+          <Thumb image={s.data.image} alt={s.data.imageAlt} section={s.data.section} />
+          <span class="text">
+            <span class="label"><span class="red">{s.data.type}</span> · {formatDate(s.data.date)}</span>
+            <span class="hed">{s.data.title}</span>
+            <span class="dek">{s.data.dek}</span>
+          </span>
+        </a>
+      ))}
+    </section>
+    <aside class="aside" aria-label={`About ${first}`}>
+      {a.beats.length > 0 && (
+        <div class="aside-block">
+          <h2 class="label label-red" style="margin-bottom:12px">Beats</h2>
+          <div class="tags" style="margin-top:0">{a.beats.map((b) => <span class="chip">{b}</span>)}</div>
+        </div>
+      )}
+      {(a.email || a.social) && (
+        <div class="aside-block">
+          <h2 class="label label-red" style="margin-bottom:8px">Contact</h2>
+          {a.email && <p><strong>Email</strong> · <a href={`mailto:${a.email}`}>{a.email}</a></p>}
+          {a.social && <p><strong>Social</strong> · <a href={a.social}>{a.social.replace(/^https?:\/\//, '')}</a></p>}
+        </div>
+      )}
+      <div class="callout">
+        <h2 class="hed" style="font-size:22px;margin-bottom:6px">Our standards</h2>
+        <p style="margin-bottom:10px;font-size:14px;color:#333">Every reporter follows our published ethics and corrections policy.</p>
+        <a class="red" href="/about/#standards" style="font-weight:700;font-size:14px">Read the policy →</a>
+      </div>
+    </aside>
+  </div>
+</Base>

@@ -1,0 +1,123 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Thumb from '../../components/Thumb.astro';
+import Card from '../../components/Card.astro';
+import Icon from '../../components/Icon.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { getArticles, getAuthorsById, readingTime, initials, formatDate } from '../../lib/content';
+import { sectionName } from '../../lib/sections';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const d = article.data;
+const authors = await getAuthorsById();
+const author = authors.get(d.author);
+const all = await getArticles();
+const related = all.filter((a) => a.id !== article.id && a.data.section === d.section).concat(all.filter((a) => a.id !== article.id && a.data.section !== d.section)).slice(0, 4);
+const mostRead = all.filter((a) => a.id !== article.id).slice(0, 5);
+const sectionHref = d.section === 'launches' ? '/launches/' : `/section/${d.section}/`;
+---
+<Base title={d.title} description={d.dek} active={d.section} image={d.image} type="article">
+  <Fragment slot="head">
+    <meta property="article:published_time" content={d.date.toISOString()} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'NewsArticle', headline: d.title, description: d.dek,
+      datePublished: d.date.toISOString(), author: author ? [{ '@type': 'Person', name: author.data.name }] : undefined,
+      image: d.image ? [new URL(d.image, Astro.site).href] : undefined,
+    })} />
+  </Fragment>
+  <div class="progress" aria-hidden="true" data-progress></div>
+
+  <header class="article-head" data-pagefind-body>
+    <nav class="crumbs label" aria-label="Breadcrumb" data-pagefind-ignore><a href="/">Home</a><span class="sep">/</span><a class="red" href={sectionHref}>{sectionName(d.section)}</a><span class="sep">/</span>{d.type}</nav>
+    <h1 data-pagefind-meta="title">{d.title}</h1>
+    <p class="dek" data-pagefind-meta="dek">{d.dek}</p>
+    <span hidden data-pagefind-meta={`section:${sectionName(d.section)}`}></span>
+    <span hidden data-pagefind-meta={`date:${formatDate(d.date)}`}></span>
+    <span hidden data-pagefind-meta={`author:${author?.data.name ?? ''}`}></span>
+    <span hidden data-pagefind-filter={`section:${sectionName(d.section)}`}></span>
+  </header>
+
+  <div class="byline-bar">
+    {author && (
+      <a class="byline" href={`/authors/${author.id}/`}>
+        <span class="avatar">{author.data.photo ? <img src={author.data.photo} alt="" /> : initials(author.data.name)}</span>
+        <span><strong style="display:block">By {author.data.name}</strong><span class="meta">{author.data.role} · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time> · {readingTime(article.body)}</span></span>
+      </a>
+    )}
+    <div class="share">
+      <button class="btn" type="button" data-share><Icon name="share" size={16} />Share</button>
+      <button class="btn" type="button" data-copy>Copy link</button>
+    </div>
+  </div>
+
+  <figure class="article-figure">
+    <Thumb image={d.image} alt={d.imageAlt} section={d.section} eager />
+    {d.imageCaption && <figcaption>{d.imageCaption}</figcaption>}
+  </figure>
+
+  <div class="two-col" style="padding-top:40px">
+    <article class="primary">
+      <div class="prose" data-pagefind-body>
+        <Content />
+      </div>
+      {d.tags.length > 0 && (
+        <div class="tags">{d.tags.map((t) => <a class="chip" href={`/search/?q=${encodeURIComponent(t)}`}>{t}</a>)}</div>
+      )}
+      {author && (
+        <a class="author-box" href={`/authors/${author.id}/`}>
+          <span class="avatar">{author.data.photo ? <img src={author.data.photo} alt="" /> : initials(author.data.name)}</span>
+          <span><strong style="display:block;font-size:18px">{author.data.name}</strong><span style="display:block;color:#333">{author.data.role}</span><span class="red" style="display:block;margin-top:6px;font-weight:700">More from {author.data.name.split(' ')[0]} →</span></span>
+        </a>
+      )}
+    </article>
+    <aside class="aside" aria-label="More stories">
+      <div class="aside-block">
+        <h2 class="label label-red">Latest</h2>
+        {mostRead.map((a, i) => (
+          <a class="most-item" href={`/articles/${a.id}/`}><span class="n">{i + 1}</span><span class="hed">{a.data.title}</span></a>
+        ))}
+      </div>
+      <Newsletter variant="box" />
+    </aside>
+  </div>
+
+  {related.length > 0 && (
+    <section style="margin-top:56px" aria-labelledby="kr">
+      <h2 class="section-title rule-top" id="kr" style="padding-top:24px">Keep reading</h2>
+      <div class="card-row" style="border-bottom:0">
+        {related.map((a) => <Card article={a} authorName={authors.get(a.data.author)?.data.name} />)}
+      </div>
+    </section>
+  )}
+
+  <nav class="mobile-actions" aria-label="Article actions">
+    <button type="button" data-share><Icon name="share" size={20} />Share</button>
+    <button type="button" data-copy><Icon name="save" size={20} />Copy link</button>
+    <a href="#main"><Icon name="chevron" size={20} />Top</a>
+  </nav>
+
+  <script>
+    const bar = document.querySelector<HTMLElement>('[data-progress]');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+      if (bar) bar.style.width = `${pct}%`;
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, url: location.href }); } catch {} }
+      else { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Link copied'; }
+    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(location.href);
+      b.lastChild!.textContent = 'Copied';
+    }));
+  </script>
+</Base>

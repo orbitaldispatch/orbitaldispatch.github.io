@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { initials } from '../lib/content';
+const team = (await getCollection('authors')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
+---
+<Base title="About us" description={site.description}>
+  <section style="display:flex;flex-wrap:wrap;gap:48px;padding:48px 0 44px;border-bottom:4px solid var(--ink)">
+    <h1 class="display" style="flex:1 1 380px;font-size:clamp(64px,9vw,104px);line-height:.86">About<br />us<span class="dot">.</span></h1>
+    <div class="serif" style="flex:2 1 560px;min-width:0;font-size:22px;line-height:1.5">
+      <p style="margin-bottom:18px">{site.description} We explain what is happening above our heads, and why it matters down here.</p>
+      <p>[A paragraph on the founding story, ownership and how the publication is funded.]</p>
+    </div>
+  </section>
+
+  <section style="padding:36px 0 44px;border-bottom:1px solid var(--ink)" aria-labelledby="masthead">
+    <h2 class="section-title" id="masthead">Masthead</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px">
+      {team.map((p) => (
+        <a href={`/authors/${p.id}/`} style="display:flex;gap:16px;align-items:center;padding-top:16px;border-top:3px solid var(--ink)">
+          <span class="avatar" style="width:72px;height:72px;border-radius:0;font-size:22px">{p.data.photo ? <img src={p.data.photo} alt="" /> : initials(p.data.name)}</span>
+          <span><strong style="display:block;font-size:19px">{p.data.name}</strong><span class="meta" style="font-size:14px">{p.data.role}</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="main" id="tip">
+      <h2 class="section-title" style="font-size:32px">Send us a tip</h2>
+      <p class="serif" style="font-size:19px;color:#333;margin-bottom:18px">Know something we should be reporting? We protect our sources.</p>
+      {site.tipFormAction ? (
+        <form method="post" action={site.tipFormAction} style="display:grid;gap:12px">
+          <label class="field">Your tip<textarea name="tip" rows="5" required></textarea></label>
+          <label class="field">How can we reach you? (optional)<input type="text" name="contact" /></label>
+          <button class="btn btn-red" type="submit" style="justify-self:start">Send tip</button>
+        </form>
+      ) : (
+        <a class="btn btn-red" href={`mailto:${site.tipsEmail}`}>Email {site.tipsEmail}</a>
+      )}
+    </div>
+    <div class="side" id="standards">
+      <h2 class="section-title" style="font-size:32px">Our standards</h2>
+      <div class="faq">
+        <details><summary>Ethics policy</summary><p>[Your ethics policy: independence, conflicts of interest, sourcing.]</p></details>
+        <details><summary>Corrections</summary><p>[How readers can report errors and how corrections are published.]</p></details>
+        <details><summary>Funding &amp; ownership</summary><p>[Who owns the publication and how it is funded.]</p></details>
+      </div>
+      <p style="margin-top:20px"><strong>General enquiries</strong> · <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+    </div>
+  </section>
+</Base>

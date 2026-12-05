@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <section style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:56px 0 24px">
+    <div style="flex:1 1 420px;min-width:0">
+      <p aria-hidden="true" class="display" style="font-size:clamp(120px,18vw,200px);line-height:.8;letter-spacing:-0.07em">4<span class="dot">0</span>4</p>
+      <h1 class="hed" style="margin:24px 0 12px;font-size:44px">Lost in space.</h1>
+      <p class="serif" style="margin-bottom:24px;max-width:460px;font-size:20px;color:#333">The page you were looking for has drifted out of orbit. Try a search, or head back to the front page.</p>
+      <form action="/search/" role="search" style="display:flex;max-width:480px">
+        <label class="sr-only" for="nf-q">Search</label>
+        <input id="nf-q" name="q" type="search" placeholder="Search stories" style="flex:1;min-width:0;min-height:52px;border:2px solid var(--ink);border-right:0;padding:0 14px;font:inherit" />
+        <button class="btn btn-dark" type="submit" style="min-height:52px">Search</button>
+      </form>
+      <a href="/" class="red" style="display:inline-block;margin-top:18px;font-weight:700">← Back to the front page</a>
+    </div>
+    <svg viewBox="0 0 300 300" style="flex:1 1 300px;max-width:420px" aria-hidden="true"><circle cx="150" cy="150" r="100" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-dasharray="6 8"/><circle cx="150" cy="150" r="46" fill="#d10a00"/><circle cx="250" cy="150" r="10" fill="#0a0a0a"/></svg>
+  </section>
+</Base>
