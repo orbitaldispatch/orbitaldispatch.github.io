@@ -1,34 +1,42 @@
 ---
-title: "Satellite emergency response: testing public value"
-dek: "A €1-million European Space Agency contract awarded to a Canadian consortium led by C-CORE is intended to make satellite information easier to use during emergencies. The Canadian Space Agency says a prototype will be tested over the coming year."
+title: "Canada strengthens satellite-based emergency response capabilities"
+dek: "A Canadian consortium will test a prototype platform for integrating satellite information during disasters."
 section: canada
 type: Analysis
 author: benjamin-segobaetso
 date: 2026-12-06
 featured: false
 draft: false
+tags:
+  - C-CORE
+  - Earth observation
+  - Emergency response
 ---
 
 [Français](#francais)
 
-A €1-million European Space Agency contract awarded to a Canadian consortium led by C-CORE is intended to make satellite information easier to use during emergencies. The Canadian Space Agency says a prototype will be tested over the coming year.
+*Updated December 16, 2026.*
 
-A shared platform could simplify access to satellite information for emergency responders. Prototype testing offers an opportunity to explore connectivity, reliability and practical applications in rural and northern communities.
+The Canadian Space Agency announced on December 3 that C-CORE had received a €1-million European Space Agency contract, supported by Canadian funding, to develop a prototype Canadian Space Resilience Node. The project brings together GHGSat, Mission Control, Polar View, SSCL and Wyvern.
 
-Public-interest analysis: Prototype evaluation should measure response times, accuracy, affordability and interoperability with local emergency services. Consider whether remote communities can access the system during connectivity failures.
+Over a 12-month development period, the team plans to test a platform that combines satellite information from different suppliers. Proposed applications include wildfire response, flood monitoring, search and rescue, and marine pollution. The system is not yet a nationwide operational service.
 
-Follow prototype trials and emergency-service partnerships.
+## Public-interest analysis
 
-[Source](https://www.csa-asc.gc.ca/eng/news/articles/2026/2026-12-03-making-satellite-data-more-accessible-for-emergency-response-in-canada.asp)
+The value of the project will depend on its performance under real emergency conditions. Evaluation should address data accuracy, accessibility during communications disruptions and the ability of local responders to interpret alerts. Indigenous and northern communities should have opportunities to shape the requirements, particularly where infrastructure is limited. Automated analysis should complement rather than replace professional judgment.
 
-<h2 id="francais" lang="fr">Satellites et interventions d’urgence : mesurer la valeur publique</h2>
+[Canadian Space Agency](https://www.csa-asc.gc.ca/eng/news/articles/2026/2026-12-03-making-satellite-data-more-accessible-for-emergency-response-in-canada.asp) | [C-CORE project announcement](https://c-core.ca/2026/11/25/c-core-led-consortium-awarded-european-space-agency-contract-to-develop-canadian-space-resilience-node/)
 
-Un contrat d’un million d’euros de l’Agence spatiale européenne, attribué à un consortium canadien dirigé par C-CORE, vise à faciliter l’utilisation des données satellitaires en situation d’urgence. Selon l’Agence spatiale canadienne, un prototype sera mis à l’essai au cours de la prochaine année.
+<h2 id="francais" lang="fr">Le Canada renforce ses capacités d’intervention d’urgence par satellite</h2>
 
-Une plateforme commune pourrait simplifier l’accès aux données satellitaires pour les intervenants. Les essais du prototype permettront d’explorer la connectivité, la fiabilité et les applications dans les collectivités rurales et nordiques.
+*Mis à jour le 16 décembre 2026.*
 
-Analyse d’intérêt public : L’évaluation du prototype devrait mesurer les délais, la précision, les coûts et l’interopérabilité avec les services locaux. Il faut aussi examiner son accessibilité dans les régions éloignées lors de pannes de connectivité.
+Le 3 décembre, l’Agence spatiale canadienne a annoncé que C-CORE avait obtenu un contrat d’un million d’euros de l’Agence spatiale européenne, financé par le Canada, pour développer un prototype de plateforme canadienne de résilience spatiale. Le projet réunit GHGSat, Mission Control, Polar View, SSCL et Wyvern.
 
-Suivre les essais du prototype et les partenariats avec les services d’urgence.
+Au cours des douze mois de développement, l’équipe prévoit de tester une plateforme intégrant les données de différents fournisseurs. Les applications envisagées comprennent les feux de forêt, les inondations, la recherche et le sauvetage ainsi que la pollution marine. Il ne s’agit pas encore d’un service opérationnel à l’échelle nationale.
 
-[Source](https://www.csa-asc.gc.ca/eng/news/articles/2026/2026-12-03-making-satellite-data-more-accessible-for-emergency-response-in-canada.asp)
+### Analyse d’intérêt public
+
+La valeur du projet dépendra de ses performances en situation réelle. L’évaluation devrait porter sur la précision des données, leur accessibilité lors de pannes de communication et la capacité des intervenants à interpréter les alertes. Les collectivités autochtones et nordiques devraient pouvoir contribuer à la définition des besoins. L’analyse automatisée devrait compléter le jugement professionnel plutôt que le remplacer.
+
+[Agence spatiale canadienne](https://www.csa-asc.gc.ca/eng/news/articles/2026/2026-12-03-making-satellite-data-more-accessible-for-emergency-response-in-canada.asp)
