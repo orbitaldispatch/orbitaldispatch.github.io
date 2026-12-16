@@ -48,3 +48,7 @@ Articles with `draft: true` show in `npm run dev` but are left out of the built 
 ## Before launch
 
 The articles, journalists and launches included are **sample content**. Replace them, and fill in everything shown in [square brackets].
+
+## Finding story leads: the latest launches
+
+`npm run launches` looks up the 15 most recent launches (`npm run launches -- 25` for more) and saves them to `story-leads/latest-launches.md`, with launches that may have a Canadian angle marked 🇨🇦. Without a computer, open the repository's **Actions** tab, choose **Latest launches (story leads)** and press **Run workflow**; the list shows on the run's summary page. It also runs by itself every morning. The data is from [Launch Library 2](https://thespacedevs.com/llapi), which allows about 15 lookups an hour.

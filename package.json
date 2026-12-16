@@ -7,7 +7,8 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
-    "prebuild": "node scripts/shrink-images.mjs"
+    "prebuild": "node scripts/shrink-images.mjs",
+    "launches": "node scripts/latest-launches.mjs"
   },
   "type": "module",
   "dependencies": {
