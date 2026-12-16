@@ -16,7 +16,7 @@ const { author } = Astro.props;
 const { Content } = await render(author);
 const a = author.data;
 const stories = (await getArticles()).filter((s) => s.data.author === author.id);
-const first = a.name.split(' ')[0];
+const first = a.name.replace(/^(Dr|Prof|Mr|Ms|Mrs)\.?\s+/, '').split(' ')[0];
 ---
 <Base title={a.name} description={`${a.name}, ${a.role} at ${site.name}.`}>
   <section class="profile-head">

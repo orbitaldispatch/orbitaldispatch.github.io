@@ -25,7 +25,7 @@ const author = authors.get(d.author);
 const all = await getArticles();
 const related = all.filter((a) => a.id !== article.id && a.data.section === d.section).concat(all.filter((a) => a.id !== article.id && a.data.section !== d.section)).slice(0, 4);
 const mostRead = all.filter((a) => a.id !== article.id).slice(0, 5);
-const sectionHref = d.section === 'launches' ? '/launches/' : `/section/${d.section}/`;
+const sectionHref = `/section/${d.section}/`;
 ---
 <Base title={d.title} description={d.dek} active={d.section} image={shareImage} type="article">
   <Fragment slot="head">
@@ -77,7 +77,7 @@ const sectionHref = d.section === 'launches' ? '/launches/' : `/section/${d.sect
       {author && (
         <a class="author-box" href={`/authors/${author.id}/`}>
           <span class="avatar">{author.data.photo ? <Image src={author.data.photo} alt="" width={Math.min(144, author.data.photo.width)} format="webp" /> : initials(author.data.name)}</span>
-          <span><strong style="display:block;font-size:18px">{author.data.name}</strong><span style="display:block;color:#333">{author.data.role}</span><span class="red" style="display:block;margin-top:6px;font-weight:700">More from {author.data.name.split(' ')[0]} →</span></span>
+          <span><strong style="display:block;font-size:18px">{author.data.name}</strong><span style="display:block;color:#333">{author.data.role}</span><span class="red" style="display:block;margin-top:6px;font-weight:700">More from {author.data.name.replace(/^(Dr|Prof|Mr|Ms|Mrs)\.?\s+/, '').split(' ')[0]} →</span></span>
         </a>
       )}
     </article>

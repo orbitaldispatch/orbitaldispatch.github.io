@@ -1,7 +1,8 @@
 ---
 import { getArticles, getAuthorsById } from '../lib/content';
+import { SECTIONS } from '../lib/sections';
 const authors = await getAuthorsById();
-const sections = { news:'World', canada:'Canada', industry:'Industry', science:'Science & Exploration', launches:'Industry', opinion:'Opinion' };
+const sections: Record<string,string> = Object.fromEntries(SECTIONS.map(s=>[s.slug,s.name]));
 const escapeText = (s:string) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const stories = (await getArticles()).filter(a=>!a.data.draft).map(({id,data:d})=>[
   sections[d.section], escapeText(d.title), d.date.toISOString().slice(0,10), escapeText(d.dek),
