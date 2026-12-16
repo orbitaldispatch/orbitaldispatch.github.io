@@ -7,7 +7,7 @@ An independent space magazine built with [Astro](https://astro.build) as a stati
 - **Search:** [Pagefind](https://pagefind.app), built into the site with no server
 - **Newsletter:** any service with a signup form URL, such as MailerLite or Buttondown
 
-**Writers:** see **[WRITING.md](WRITING.md)** for how to write and publish articles and add photos.
+**Writers:** see **[WRITING.md](WRITING.md)** for how to write and publish articles and add photos. **[UPLOAD-ARTICLE.md](UPLOAD-ARTICLE.md)** is the step-by-step checklist for uploading a finished article (author, section, tags, checks).
 
 ## Run it on your computer
 
