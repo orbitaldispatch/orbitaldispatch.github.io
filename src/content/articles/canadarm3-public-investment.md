@@ -1,38 +1,38 @@
 ---
-title: "Canadarm3’s lunar pivot: what happens to public investment?"
-dek: "On December 8, the Canadian Space Agency authorized MDA Space to advance a revised direction for Canadarm3. Existing funding intended for Gateway robotics is being redirected toward phased delivery of robotic arms for lunar surface operations."
+title: "Canada redirects Canadarm3 technology towards lunar surface exploration"
+dek: "Existing robotics funding will support a phased approach to lunar surface operations."
 section: science-exploration
 type: Analysis
 author: benjamin-segobaetso
 date: 2026-12-15
 featured: false
 draft: false
+tags:
+  - Canadarm3
+  - Moon
+  - MDA Space
 ---
 
 [Français](#francais)
 
-On December 8, the Canadian Space Agency authorized MDA Space to advance a revised direction for Canadarm3. Existing funding intended for Gateway robotics is being redirected toward phased delivery of robotic arms for lunar surface operations.
+*Updated December 16, 2026.*
 
-The revised direction offers an opportunity to apply Canadian engineering expertise to lunar infrastructure. Testing for dust, temperature and maintenance will be important to developing reliable surface systems.
+On December 8, the Canadian Space Agency authorized MDA Space to advance a revised robotics programme. Funding previously allocated to completing Canadarm3 for Gateway is being redirected towards a series of lunar surface robotic arms. The revised design will draw on Canadarm3 engineering and MDA’s SKYMAKER technologies.
 
-Space ethics: scientific progress invites consideration of equitable access to knowledge, environmental stewardship and responsibilities to future generations.
+## Public-interest analysis
 
-Public-interest analysis: A transparent comparison of revised milestones, costs and contractual obligations would help assess whether the new direction preserves the value of earlier public commitments. Lunar deployment also requires environmental and operational safeguards.
+The transition offers a way to retain Canadian engineering expertise as international exploration plans evolve. However, surface operations introduce distinct challenges, including abrasive dust and thermal variation. Public accountability would benefit from published milestones, revised cost estimates and environmental safeguards. Authorization to proceed is not confirmation that the systems have been delivered.
 
-Follow engineering milestones and testing progress.
+[Official source](https://www.asc-csa.gc.ca/eng/news/articles/2026/2026-12-08-canada-advances-work-on-robotics-for-the-lunar-surface.asp)
 
-[Source](https://www.csa-asc.gc.ca/eng/news/articles/2026/2026-12-08-canada-advances-work-on-robotics-for-the-lunar-surface.asp)
+<h2 id="francais" lang="fr">Le Canada réoriente les technologies de Canadarm3 vers la surface lunaire</h2>
 
-<h2 id="francais" lang="fr">Canadarm3 se tourne vers la Lune : quel devenir pour l’investissement public ?</h2>
+*Mis à jour le 16 décembre 2026.*
 
-Le 8 décembre, l’Agence spatiale canadienne a autorisé MDA Space à poursuivre une nouvelle orientation pour Canadarm3. Le financement existant destiné à la robotique de Gateway est réaffecté à la livraison progressive de bras robotiques pour les opérations lunaires.
+Le 8 décembre, l’Agence spatiale canadienne a autorisé MDA Space à poursuivre un programme robotique révisé. Les fonds auparavant destinés à l’achèvement de Canadarm3 pour Gateway seront réaffectés à une série de bras robotiques lunaires. La conception s’appuiera sur Canadarm3 et les technologies SKYMAKER de MDA.
 
-Cette réorientation offre l’occasion de mettre l’expertise canadienne au service des infrastructures lunaires. Les essais liés à la poussière, à la température et à l’entretien seront importants pour développer des systèmes fiables.
+### Analyse d’intérêt public
 
-Éthique spatiale : le progrès scientifique invite à considérer l’accès équitable aux connaissances, la protection de l’environnement et les responsabilités envers les générations futures.
+Cette transition permettrait de préserver l’expertise canadienne malgré l’évolution des projets internationaux. Les opérations de surface présentent toutefois des défis distincts, notamment la poussière abrasive et les variations thermiques. La publication des échéances, des coûts révisés et des mesures environnementales favoriserait la reddition de comptes. L’autorisation ne signifie pas que les systèmes ont été livrés.
 
-Analyse d’intérêt public : Une comparaison transparente des échéances, des coûts et des obligations contractuelles permettrait d’évaluer la valeur des engagements publics antérieurs. Le déploiement lunaire exige aussi des garanties environnementales et opérationnelles.
-
-Suivre les étapes d’ingénierie et les progrès des essais.
-
-[Source](https://www.csa-asc.gc.ca/eng/news/articles/2026/2026-12-08-canada-advances-work-on-robotics-for-the-lunar-surface.asp)
+[Source officielle](https://www.asc-csa.gc.ca/eng/news/articles/2026/2026-12-08-canada-advances-work-on-robotics-for-the-lunar-surface.asp)
