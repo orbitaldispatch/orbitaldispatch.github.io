@@ -1,0 +1,30 @@
+name: Latest launches (story leads)
+
+# Press "Run workflow" on the Actions tab to look up the latest launches.
+# It also runs by itself every morning. The list appears on the run's summary page
+# and can be downloaded as story-leads.
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: How many launches to list
+        default: '15'
+  schedule:
+    - cron: '0 12 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/latest-launches.mjs "${{ inputs.count || '15' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-leads
+          path: story-leads/latest-launches.md
