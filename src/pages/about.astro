@@ -6,24 +6,32 @@ import site from '../data/site.json';
 import { initials } from '../lib/content';
 const team = (await getCollection('authors')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 ---
-<Base title="About us" description={site.description}>
-  <section style="display:flex;flex-wrap:wrap;gap:48px;padding:48px 0 44px;border-bottom:4px solid var(--ink)">
-    <h1 class="display" style="flex:1 1 380px;font-size:clamp(64px,9vw,104px);line-height:.86">About<br />us<span class="dot">.</span></h1>
-    <div class="serif" style="flex:2 1 560px;min-width:0;font-size:22px;line-height:1.5">
-      <p style="margin-bottom:18px">{site.description} We explain what is happening above our heads, and why it matters down here.</p>
-      
+<Base title="About us" description={site.description} active="about">
+  <section class="about-head">
+    <h1>About<br />us<span class="dot">.</span></h1>
+    <div class="lede">
+      <p>{site.description} We explain what is happening above our heads, and why it matters down here.</p>
     </div>
   </section>
 
-  <section style="padding:36px 0 44px;border-bottom:1px solid var(--ink)" aria-labelledby="masthead">
+  <section style="padding:36px 0 44px" aria-labelledby="masthead">
     <h2 class="section-title" id="masthead">Masthead</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px">
+    <div class="team-grid">
       {team.map((p) => (
-        <a href={`/authors/${p.id}/`} style="display:flex;gap:16px;align-items:center;padding-top:16px;border-top:3px solid var(--ink)">
-          <span class="avatar" style="width:72px;height:72px;border-radius:0;font-size:22px">{p.data.photo ? <Image src={p.data.photo} alt="" width={Math.min(144, p.data.photo.width)} format="webp" /> : initials(p.data.name)}</span>
-          <span><strong style="display:block;font-size:19px">{p.data.name}</strong><span class="meta" style="font-size:14px">{p.data.role}</span></span>
+        <a class="team-card" href={`/authors/${p.id}/`}>
+          <span class="avatar">{p.data.photo ? <Image src={p.data.photo} alt="" width={Math.min(144, p.data.photo.width)} format="webp" /> : initials(p.data.name)}</span>
+          <span><strong>{p.data.name}</strong><span class="meta" style="font-size:14px">{p.data.role}</span></span>
         </a>
       ))}
+    </div>
+  </section>
+
+  <section style="padding:8px 0 20px" aria-labelledby="standards-title" id="standards">
+    <h2 class="section-title" id="standards-title">Standards</h2>
+    <div class="standards">
+      <div class="card"><h3>Ethics</h3><p>We report in the public interest, check what we publish against primary sources, and say where information comes from.</p></div>
+      <div class="card"><h3>Corrections</h3><p>When we get something wrong, we fix it in the story and add a note at the end that says what changed and when.</p></div>
+      <div class="card"><h3>Independence</h3><p>Our coverage is decided by our editors alone. Funders, advertisers and the people we cover have no say in what we publish.</p></div>
     </div>
   </section>
 </Base>

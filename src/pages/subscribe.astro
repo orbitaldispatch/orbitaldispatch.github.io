@@ -1,4 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Subscriptions"><section style="padding:4rem 0"><h1>Subscriptions</h1><p>Subscriptions are currently unavailable.</p></section></Base>
+<Base title="Subscriptions" description="Subscriptions to The Orbital Dispatch News.">
+  <section class="page-head">
+    <div>
+      <h1>Subscriptions<span class="dot">.</span></h1>
+      <p>Independent Canadian space journalism, delivered to you.</p>
+    </div>
+  </section>
+  <div class="notice" role="status">
+    <span class="ico" aria-hidden="true">i</span>
+    <div>
+      <h2>Subscriptions are currently unavailable.</h2>
+      <p>Every story is free to read on the site in the meantime, and the RSS feed brings new stories to your reader as they are published.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+        <a class="btn btn-navy" href="/">Back to the front page</a>
+        <a class="btn" href="/rss.xml">Follow via RSS</a>
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { SECTION_SLUGS, LEGACY_SECTIONS } from './lib/sections';
 
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
@@ -8,7 +9,8 @@ const articles = defineCollection({
   schema: ({ image: img }) => z.object({
     title: z.string(),
     dek: z.string(),
-    section: z.enum(['news', 'launches', 'industry', 'science', 'canada', 'opinion']),
+    // Older slugs (news, launches, science) are still accepted and mapped to a current section.
+    section: z.preprocess((v) => (typeof v === 'string' && v in LEGACY_SECTIONS ? LEGACY_SECTIONS[v] : v), z.enum(SECTION_SLUGS)),
     type: z.enum(['News', 'Feature', 'Analysis', 'Explainer', 'Opinion']).default('News'),
     // Accepts 'maya-okafor' or a CMS path like 'src/content/authors/maya-okafor.md'.
     author: z.string().transform((v) => v.split('/').pop()!.replace(/\.md$/, '')),

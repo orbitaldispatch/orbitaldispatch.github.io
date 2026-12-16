@@ -24,7 +24,7 @@ Ask the site owner to invite you. Then go to **https://app.pagescms.org**, sign 
    |---|---|
    | **Headline** | The article's title. |
    | **Summary** | One sentence that appears under the headline and on the homepage. |
-   | **Section** | News, Launches, Industry, Science, Canada or Opinion. |
+   | **Section** | Canada, Ottawa & Policy, Industry, Defence & Arctic, Science & Exploration, Environment, Quebec & Regions, World or Opinion. |
    | **Story type** | News, Feature, Analysis, Explainer or Opinion. |
    | **Author** | Pick yourself from the list. |
    | **Publish date** | The date shown on the article. Newest articles appear first. |
@@ -81,7 +81,7 @@ Copy this template:
 ---
 title: "Artemis III slips to 2028"
 dek: "NASA says the crewed lunar landing needs more time for lander testing."
-section: news
+section: canada
 type: News
 author: maya-okafor
 date: 2026-12-05
@@ -110,7 +110,7 @@ Write **bold** like this and *italics* like this. A link looks like
 
 The part between the two `---` lines holds the article's details. Rules for it:
 
-- **section** must be one of: `news`, `launches`, `industry`, `science`, `canada`, `opinion` (lowercase).
+- **section** must be one of: `canada`, `ottawa-policy`, `industry`, `defence-arctic`, `science-exploration`, `environment`, `quebec-regions`, `world`, `opinion` (lowercase). Older stories that say `news`, `launches` or `science` still work: they show under World, Industry and Science & Exploration.
 - **type** must be one of: `News`, `Feature`, `Analysis`, `Explainer`, `Opinion`.
 - **author** is the author's file name without `.md`. Current authors: `daniel-roy`, `maya-okafor`, `priya-nair`, `tom-leclerc`. They're listed in `src/content/authors/`.
 - **date** is written year-month-day: `2026-12-05`.
