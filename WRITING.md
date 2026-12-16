@@ -83,7 +83,7 @@ title: "Artemis III slips to 2028"
 dek: "NASA says the crewed lunar landing needs more time for lander testing."
 section: canada
 type: News
-author: maya-okafor
+author: benjamin-segobaetso
 date: 2026-12-05
 image: ../../assets/images/artemis-3-rollout.jpg
 imageAlt: "The SLS rocket rolling out to the launch pad at night."
@@ -112,7 +112,7 @@ The part between the two `---` lines holds the article's details. Rules for it:
 
 - **section** must be one of: `canada`, `ottawa-policy`, `industry`, `defence-arctic`, `science-exploration`, `environment`, `quebec-regions`, `world`, `opinion` (lowercase). Older stories that say `news`, `launches` or `science` still work: they show under World, Industry and Science & Exploration.
 - **type** must be one of: `News`, `Feature`, `Analysis`, `Explainer`, `Opinion`.
-- **author** is the author's file name without `.md`. Current authors: `daniel-roy`, `maya-okafor`, `priya-nair`, `tom-leclerc`. They're listed in `src/content/authors/`.
+- **author** is the author's file name without `.md`. Current authors: `benjamin-segobaetso`. They're listed in `src/content/authors/`.
 - **date** is written year-month-day: `2026-12-05`.
 - Leave out `image`, `imageAlt` and `imageCaption` if there's no photo. The site shows a graphic in its place.
 - Put quotes around text containing a colon (`:`).
