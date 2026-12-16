@@ -32,11 +32,14 @@ content:
         required: true
         options:
           values:
-            - { value: news, label: News }
-            - { value: launches, label: Launches }
-            - { value: industry, label: Industry }
-            - { value: science, label: Science }
             - { value: canada, label: Canada }
+            - { value: ottawa-policy, label: Ottawa & Policy }
+            - { value: industry, label: Industry }
+            - { value: defence-arctic, label: Defence & Arctic }
+            - { value: science-exploration, label: Science & Exploration }
+            - { value: environment, label: Environment }
+            - { value: quebec-regions, label: Quebec & Regions }
+            - { value: world, label: World }
             - { value: opinion, label: Opinion }
       - name: type
         label: Story type
