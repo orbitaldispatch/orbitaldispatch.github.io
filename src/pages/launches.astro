@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import launches from '../data/launches.json';
+import { getArticles } from '../lib/content';
+const launchNews = (await getArticles()).filter(a => !a.data.draft && a.data.tags.some(t => t.toLowerCase() === 'launches'));
 
 type Launch = {date:string;mission:string;site:string;vehicle:string;status:string;crewed:boolean;canadian:boolean;link:string} & { timeTbc?: boolean };
 const sorted = [...(launches as Launch[])].sort((a, b) => +new Date(a.date) - +new Date(b.date));
@@ -32,6 +34,10 @@ const statusClass = (s: string) => `status status-${s.toLowerCase()}`;
     </div>
   </section>
 
+  {launchNews.length > 0 && <section style="margin:24px 0;padding:20px 0;border-bottom:1px solid var(--ink)">
+    <h2>Launch news</h2>
+    {launchNews.map(a => <article style="margin:16px 0"><p class="label">{a.data.date.toISOString().slice(0,10)}</p><h3 class="hed"><a href={`/articles/${a.id}/`}>{a.data.title}</a></h3><p>{a.data.dek}</p></article>)}
+  </section>}
   <fieldset class="filters" style="border:0;margin:0;border-bottom:1px solid var(--ink)">
     <legend class="sr-only">Filter launches</legend>
     <label><input type="checkbox" data-filter="crewed" checked />Crewed</label>
