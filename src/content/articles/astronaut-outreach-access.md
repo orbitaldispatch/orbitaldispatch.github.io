@@ -1,38 +1,38 @@
 ---
-title: "Astronaut outreach: measuring access to space education"
-dek: "A December 2 educational exchange involving Joshua Kutryk brought space science into Canadian classrooms. A federal advisory identified participating schools in Manitoba, Newfoundland and Labrador, and New Brunswick."
+title: "Canadian astronaut Joshua Kutryk connects with students from orbit"
+dek: "A nationwide December 9 educational event included classrooms in remote Indigenous communities."
 section: science-exploration
 type: Analysis
 author: benjamin-segobaetso
 date: 2026-12-06
 featured: false
 draft: false
+tags:
+  - Joshua Kutryk
+  - Canadian Space Agency
+  - Education
 ---
 
 [Français](#francais)
 
-A December 2 educational exchange involving Joshua Kutryk brought space science into Canadian classrooms. A federal advisory identified participating schools in Manitoba, Newfoundland and Labrador, and New Brunswick.
+*Updated December 16, 2026.*
 
-Educational exchanges can spark interest in science and engineering. Continued mentorship and accessible science programs offer ways to build on that enthusiasm across Canada.
+Students across Canada connected with astronaut Joshua Kutryk aboard the International Space Station on December 9. The Canadian Space Agency organized the event with Exploring by the Seat of Your Pants and Connected North. Robotics flight controller Roxanne Côté-Bigras also discussed her career and experience supporting spacecraft capture operations.
 
-Space ethics: scientific progress invites consideration of equitable access to knowledge, environmental stewardship and responsibilities to future generations.
+## Public-interest analysis
 
-Public-interest analysis: Examine how schools are selected, whether rural and disadvantaged students have comparable access, and whether follow-up learning is evaluated. Participation figures alone cannot establish long-term impact.
+The initiative highlights how public space programmes can serve education beyond major urban centres. Its longer-term value depends on whether participating schools have continued access to learning materials, reliable connectivity and mentorship. Evaluation should consider the needs of remote communities and involve educators in designing future outreach.
 
-Follow school outreach and mentorship programs.
+[Official source](https://www.csa-asc.gc.ca/eng/news/articles/2026/2026-12-09-csa-astronaut-joshua-kutryk-connects-with-students-across-canada.asp)
 
-[Source](https://www.canada.ca/en/space-agency/news/2026/11/space-to-earth-event-in-winnipeg-with-csa-astronaut-joshua-kutryk.html)
+<h2 id="francais" lang="fr">L’astronaute canadien Joshua Kutryk échange avec des élèves depuis l’orbite</h2>
 
-<h2 id="francais" lang="fr">Sensibilisation spatiale : mesurer l’accès à l’éducation</h2>
+*Mis à jour le 16 décembre 2026.*
 
-Un échange éducatif avec Joshua Kutryk le 2 décembre a fait entrer les sciences spatiales dans les classes canadiennes. Un avis fédéral a identifié des écoles participantes au Manitoba, à Terre-Neuve-et-Labrador et au Nouveau-Brunswick.
+Le 9 décembre, des élèves de partout au Canada ont échangé avec Joshua Kutryk à bord de la Station spatiale internationale. L’Agence spatiale canadienne a organisé l’activité avec Exploring by the Seat of Your Pants et Connected North. La contrôleuse de vol robotique Roxanne Côté-Bigras a également présenté son parcours et son expérience des opérations de capture de véhicules spatiaux.
 
-Les échanges éducatifs peuvent susciter l’intérêt pour les sciences et l’ingénierie. Le mentorat et les programmes scientifiques accessibles permettent de prolonger cet enthousiasme partout au Canada.
+### Analyse d’intérêt public
 
-Éthique spatiale : le progrès scientifique invite à considérer l’accès équitable aux connaissances, la protection de l’environnement et les responsabilités envers les générations futures.
+Cette initiative montre comment les programmes spatiaux publics peuvent contribuer à l’éducation au-delà des grands centres urbains. Sa valeur à long terme dépend notamment de l’accès aux ressources pédagogiques, à une connexion fiable et au mentorat. L’évaluation devrait tenir compte des besoins des collectivités éloignées et associer les enseignants aux activités futures.
 
-Analyse d’intérêt public : Il convient d’examiner la sélection des écoles, l’accès des élèves ruraux et défavorisés et l’évaluation des apprentissages ultérieurs. Le nombre de participants ne suffit pas à établir les effets à long terme.
-
-Suivre les programmes scolaires et de mentorat.
-
-[Source](https://www.canada.ca/en/space-agency/news/2026/11/space-to-earth-event-in-winnipeg-with-csa-astronaut-joshua-kutryk.html)
+[Source officielle](https://www.csa-asc.gc.ca/eng/news/articles/2026/2026-12-09-csa-astronaut-joshua-kutryk-connects-with-students-across-canada.asp)
