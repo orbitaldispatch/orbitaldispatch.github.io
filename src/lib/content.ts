@@ -5,6 +5,16 @@ export type Author = CollectionEntry<'authors'>;
 
 export async function getArticles() {
   const all = await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft);
+  // Every article must name a real journalist: the author is the file name in src/content/authors/.
+  // An unknown author stops the build, so the site never shows a story with no byline.
+  const authorIds = new Set((await getCollection('authors')).map((a) => a.id));
+  const orphans = all.filter((a) => !authorIds.has(a.data.author));
+  if (orphans.length) {
+    throw new Error(
+      `Unknown author in ${orphans.map((a) => `${a.id}.md ("${a.data.author}")`).join(', ')}. ` +
+      `Use one of: ${[...authorIds].join(', ')}, or add the journalist to src/content/authors/ first.`,
+    );
+  }
   return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 

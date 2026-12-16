@@ -1,0 +1,22 @@
+name: Check the site builds
+
+# Runs on every pull request, so a broken article (unknown author, wrong section,
+# missing photo, bad date) is caught before it reaches main and the live site.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build

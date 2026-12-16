@@ -69,7 +69,7 @@ In the **Story** box, put the cursor where the photo should go and click the **i
 
 ## Option 2: Upload a file to GitHub
 
-Use this if you'd rather write in your own text editor.
+Use this if you'd rather write in your own text editor. For the full checklist (matching the author, picking tags, checks before upload), see [UPLOAD-ARTICLE.md](UPLOAD-ARTICLE.md).
 
 ### 1. Write the file
 
@@ -112,7 +112,7 @@ The part between the two `---` lines holds the article's details. Rules for it:
 
 - **section** must be one of: `canada`, `ottawa-policy`, `industry`, `defence-arctic`, `science-exploration`, `environment`, `quebec-regions`, `world`, `opinion` (lowercase). Older stories that say `news`, `launches` or `science` still work: they show under World, Industry and Science & Exploration.
 - **type** must be one of: `News`, `Feature`, `Analysis`, `Explainer`, `Opinion`.
-- **author** is the author's file name without `.md`. Current authors: `benjamin-segobaetso`. They're listed in `src/content/authors/`.
+- **author** is the author's ID: their file name in `src/content/authors/` without `.md`. An ID with no matching file stops the site from updating. Current authors: `benjamin-segobaetso`. They're listed in `src/content/authors/`.
 - **date** is written year-month-day: `2026-12-05`.
 - Leave out `image`, `imageAlt` and `imageCaption` if there's no photo. The site shows a graphic in its place.
 - Put quotes around text containing a colon (`:`).
