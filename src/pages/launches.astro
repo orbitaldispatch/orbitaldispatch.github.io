@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import launches from '../data/launches.json';
 
-type Launch = (typeof launches)[number] & { timeTbc?: boolean };
+type Launch = {date:string;mission:string;site:string;vehicle:string;status:string;crewed:boolean;canadian:boolean;link:string} & { timeTbc?: boolean };
 const sorted = [...(launches as Launch[])].sort((a, b) => +new Date(a.date) - +new Date(b.date));
 
 const monthFmt = new Intl.DateTimeFormat('en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -14,11 +14,11 @@ for (const l of sorted) {
 }
 const statusClass = (s: string) => `status status-${s.toLowerCase()}`;
 ---
-<Base title="Launch calendar" description="Every upcoming orbital launch, updated as dates move." active="launches">
+<Base title="Launch calendar" description="Orbital launch schedule." active="launches">
   <section class="launch-hero">
     <div style="flex:1 1 420px">
       <h1>Launch<br />calendar<span class="dot">.</span></h1>
-      <p class="serif" style="margin-top:16px;max-width:480px;font-size:20px;color:#333">Every upcoming orbital launch, updated as dates move. Times are shown in your local time zone.</p>
+      <p class="serif" style="margin-top:16px;max-width:480px;font-size:20px;color:#333">Orbital launch schedule. {sorted.length ? 'Times are shown in your local time zone.' : 'No launches are listed.'}</p>
     </div>
     <div class="next-box" data-next hidden>
       <p class="label">Next launch</p>

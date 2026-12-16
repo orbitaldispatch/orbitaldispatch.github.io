@@ -2,12 +2,12 @@
   "name": "Orbital Dispatch",
   "tagline": "Independent reporting on the business and science of space.",
   "description": "Orbital Dispatch is an independent newsroom covering the business, science and policy of space.",
-  "newsletterName": "The Friday Dispatch",
+  "newsletterName": "Orbital Dispatch",
   "newsletterFormAction": "",
   "supportUrl": "",
   "tipFormAction": "",
-  "contactEmail": "hello@example.com",
-  "tipsEmail": "tips@example.com",
+  "contactEmail": "",
+  "tipsEmail": "",
   "socialUrl": "",
   "podcastUrl": ""
 }
