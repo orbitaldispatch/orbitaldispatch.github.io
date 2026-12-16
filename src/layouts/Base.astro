@@ -79,6 +79,7 @@ const today = new Intl.DateTimeFormat('en-CA', { weekday: 'short', day: 'numeric
             <span class="navlabel">More</span>
             <a href="/about/#masthead">Our Team<span class="chev">›</span></a>
             <a href="/about/" aria-current={cur('about')}>About us<span class="chev">›</span></a>
+            <a href="/contact/" aria-current={cur('contact')}>Contact<span class="chev">›</span></a>
             <a href="/search/" aria-current={cur('search')}>Search<span class="chev">›</span></a>
             <a href="/rss.xml">RSS feed<span class="chev">›</span></a>
             <a class="navsub" href="/subscribe/">Subscribe</a>
@@ -96,16 +97,33 @@ const today = new Intl.DateTimeFormat('en-CA', { weekday: 'short', day: 'numeric
     <div class="wrap">
       <h2>The Orbital Dispatch News</h2>
       <p>Independent Canadian Space Journalism • Ottawa–Gatineau | Canada</p>
-      <nav class="footlinks" aria-label="About us">
-        <a href="/about/#masthead">Our Team</a>
-        <a href="/about/">About us</a>
-        <a href="/about/#standards">Standards</a>
-        <a href="/rss.xml">RSS</a>
-        {site.podcastUrl && <a href={site.podcastUrl}>Podcast</a>}
-        {site.socialUrl && <a href={site.socialUrl}>Social</a>}
+      <div class="footdir">
+        <nav aria-label="Sections (footer)">
+          <span class="fdlabel">Sections</span>
+          {NAV.map((n) => <a href={n.href}>{n.name}</a>)}
+        </nav>
+        <nav aria-label="The Dispatch">
+          <span class="fdlabel">The Dispatch</span>
+          <a href="/">Home</a>
+          <a href="/launches/">Launch calendar</a>
+          <a href="/search/">Search</a>
+          <a href="/subscribe/">Subscribe</a>
+          <a href="/rss.xml">RSS feed</a>
+        </nav>
+        <nav aria-label="About us">
+          <span class="fdlabel">About</span>
+          <a href="/about/">About us</a>
+          <a href="/about/#masthead">Our Team</a>
+          <a href="/about/#standards">Standards</a>
+          <a href="/contact/">Contact</a>
+          {site.podcastUrl && <a href={site.podcastUrl}>Podcast</a>}
+          {site.socialUrl && <a href={site.socialUrl}>Social</a>}
+        </nav>
+      </div>
+      <div class="footlinks">
+        <p class="legal">© {new Date().getFullYear()} The Orbital Dispatch News. All rights reserved. · <a href="/sitemap-index.xml">Sitemap</a></p>
         <a class="footsub" href="/subscribe/">Subscribe</a>
-      </nav>
-      <p class="legal">© {new Date().getFullYear()} The Orbital Dispatch News. All rights reserved. · <a href="/sitemap-index.xml">Sitemap</a></p>
+      </div>
     </div>
   </footer>
 

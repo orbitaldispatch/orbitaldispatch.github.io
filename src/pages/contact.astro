@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Contact" description="How to reach The Orbital Dispatch News." active="contact">
+  <section class="page-head">
+    <div>
+      <h1>Contact us<span class="dot">.</span></h1>
+      <p>Questions, story ideas, corrections or partnerships: here is how to reach the newsroom in Ottawa–Gatineau.</p>
+    </div>
+  </section>
+
+  <div class="contact-grid">
+    <div class="card" id="general">
+      <span class="label label-red">General inquiries</span>
+      <h2>Write to the newsroom</h2>
+      <p>For questions about our coverage, the site or working with us.</p>
+      {site.contactEmail
+        ? <a class="go" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+        : <p class="meta">An email address will be posted here soon.</p>}
+    </div>
+    <div class="card" id="tips">
+      <span class="label label-red">News tips</span>
+      <h2>Send us a tip</h2>
+      <p>Know something about Canadian space programs, spending or companies that the public should know? Tell us.</p>
+      {site.tipsEmail
+        ? <a class="go" href={`mailto:${site.tipsEmail}`}>{site.tipsEmail}</a>
+        : site.contactEmail
+          ? <a class="go" href={`mailto:${site.contactEmail}?subject=News%20tip`}>{site.contactEmail}</a>
+          : <p class="meta">A tips address will be posted here soon.</p>}
+    </div>
+    <div class="card" id="corrections">
+      <span class="label label-red">Corrections</span>
+      <h2>Report an error</h2>
+      <p>If something we published is wrong, let us know. We fix errors and note the change at the end of the story.</p>
+      <a class="go" href="/about/#standards">Read our standards →</a>
+    </div>
+    <div class="card">
+      <span class="label label-red">Our team</span>
+      <h2>Who we are</h2>
+      <p>Meet the people behind The Orbital Dispatch News.</p>
+      <a class="go" href="/about/#masthead">See the masthead →</a>
+    </div>
+    <div class="card">
+      <span class="label label-red">Stay in touch</span>
+      <h2>Follow new stories</h2>
+      <p>Get every new story in your reader as soon as it is published.</p>
+      <a class="go" href="/rss.xml">Follow via RSS →</a>
+    </div>
+    <div class="card">
+      <span class="label label-red">Where we are</span>
+      <h2>Ottawa–Gatineau</h2>
+      <p>An independent Canadian digital newspaper covering space affairs from the national capital region.</p>
+    </div>
+  </div>
+</Base>
