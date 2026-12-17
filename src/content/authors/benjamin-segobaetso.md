@@ -1,4 +1,4 @@
 ---
 name: Benjamin Segobaetso
-role: Founder and Space Ethicist
+role: Founder and Managing Editor/Publisher
 ---
