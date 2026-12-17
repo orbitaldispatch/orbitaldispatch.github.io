@@ -27,5 +27,5 @@ export function sectionName(slug: string) {
 export const sectionHref = (slug: string) => `/section/${slug}/`;
 
 /** Top nav: these sit on the bar; the rest go in the ☰ Menu. Launches is its own page on the right. */
-export const PINNED: SectionSlug[] = ['canada', 'environment'];
+export const PINNED: SectionSlug[] = ['canada', 'environment', 'quebec-regions', 'industry'];
 export const NAV = SECTIONS.map((s) => ({ key: s.slug, name: s.name, href: sectionHref(s.slug) }));
