@@ -1,6 +1,6 @@
 ---
-title: "Canadian radar satellites reach orbit as MDA Space expands its international market"
-dek: "Successful CHORUS launch strengthens Canada's Earth observation capabilities and generates new commercial opportunities overseas."
+title: "Canada's CHORUS satellites reach orbit: who will benefit from the new radar capabilities?"
+dek: "MDA's launch and overseas contract demonstrate commercial progress while leaving questions about data access, strategic autonomy and public value."
 section: industry
 type: News
 author: benjamin-segobaetso
@@ -48,6 +48,10 @@ However, the broader public value of these technologies will also depend on the 
 As CHORUS moves from launch to operational readiness, the mission represents both an industrial achievement and an opportunity to strengthen Canada's position in the international space economy.
 
 Its longer-term significance will be measured not only by commercial contracts but also by its contribution to scientific research, environmental stewardship and Canadian technological autonomy.
+
+### Questions of access and accountability
+
+The undisclosed contract value and customer identity limit what can be assessed about the commercial agreement. This is not evidence of wrongdoing. It does, however, leave open questions about end-use safeguards, data licensing and whether Canadian public institutions can obtain imagery on affordable terms. International partnerships can reduce development costs and accelerate deployment; reliance on foreign suppliers and launch services can also create dependencies. These competing considerations warrant scrutiny as the constellation enters service.
 
 ### Sources
 

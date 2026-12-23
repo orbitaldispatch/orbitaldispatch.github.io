@@ -1,6 +1,6 @@
 ---
-title: "From Quebec to the Moon: McGill research advances space agriculture"
-dek: "Canadian lunar greenhouse research connects Quebec's scientific expertise with the challenge of food security in remote communities."
+title: "Can lunar agriculture research deliver affordable food in Canada's North?"
+dek: "Quebec researchers are advancing controlled-environment agriculture, but its affordability and community benefits remain to be demonstrated."
 section: quebec-regions
 type: News
 author: benjamin-segobaetso
@@ -24,6 +24,10 @@ In September, Canadensys also announced its participation in a study led by Grow
 The connection between these projects illustrates how research for space exploration might inform food production in isolated communities. However, affordability, energy requirements, local ownership and cultural suitability will be important considerations in determining whether such technologies can provide lasting benefits.
 
 For Quebec, the greenhouse collaboration offers an opportunity to strengthen links between academic research and the commercial space sector. It also illustrates why the public value of space investment should be assessed not only through future missions but through its potential contributions to communities on Earth.
+
+### What remains to be established
+
+The cited announcements describe research and concept development rather than demonstrated reductions in northern food prices. A meaningful evaluation would compare capital and operating costs, energy demand, maintenance requirements and locally determined food priorities against existing alternatives. The project could offer valuable technical knowledge, but its success on Earth cannot be inferred from its suitability for lunar missions. Independent reporting should seek the perspectives of participating Inuit organizations and researchers before drawing conclusions about community benefits.
 
 ### Sources
 
